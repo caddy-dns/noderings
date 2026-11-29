@@ -13,11 +13,17 @@ dns.providers.noderings
 
 ## Install
 
-Build Caddy with this module using [`xcaddy`](https://github.com/caddyserver/xcaddy):
+You can get Caddy with this module in either of two ways:
+
+1. No Go needed: open the [Caddy download page](https://caddyserver.com/download?package=github.com%2Fcaddy-dns%2Fnoderings) with `github.com/caddy-dns/noderings` already selected, pick your OS, and click Download.
+
+2. Or build it yourself with [`xcaddy`](https://github.com/caddyserver/xcaddy):
 
 ```sh
 xcaddy build --with github.com/caddy-dns/noderings
 ```
+
+Module docs: https://caddyserver.com/docs/modules/dns.providers.noderings
 
 ## Config examples
 
@@ -54,6 +60,18 @@ example.com, *.example.com {
 	tls {
 		dns noderings {env.NODERINGS_API_TOKEN}
 	}
+}
+```
+
+A complete Caddyfile that obtains certificates, including wildcards:
+
+```
+{
+	acme_dns noderings {env.NODERINGS_API_TOKEN}
+}
+
+*.example.com, example.com {
+	respond "hello"
 }
 ```
 
