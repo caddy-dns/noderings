@@ -44,6 +44,3 @@ require (
 	golang.org/x/tools v0.31.0 // indirect
 	google.golang.org/protobuf v1.35.1 // indirect
 )
-
-// Local development only: remove once github.com/libdns/noderings is published.
-replace github.com/libdns/noderings => ../libdns-noderings
